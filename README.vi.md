@@ -1,8 +1,18 @@
-> [English](README.md) | **Tiếng Việt**
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="Plugin vCWAF cho Kong Gateway: Kiểm tra yêu cầu ngay trong Kong bằng bộ phát hiện HiTechCloud vCWAF"></p>
 
-# Plugin Kong HiTechCloud vCWAF
+# Plugin vCWAF cho Kong Gateway
 
-Plugin Kong cho [HiTechCloud vCWAF](https://hitechwaf.vn/) — Web Application Firewall (WAF). Plugin này dùng để bảo vệ API của bạn khỏi các request độc hại. Nó có thể chặn các request chứa nội dung độc hại trong body, query parameter, header hoặc URI.
+[English](README.md) · **Tiếng Việt**
+
+Plugin Kong gửi từng yêu cầu tới bộ phát hiện của [HiTechCloud vCWAF](https://github.com/hitechcloudvn/HiTechCloud_vCWAF) ở giai đoạn access. Khi kết luận là tấn công, Kong trả 403 kèm mã sự kiện và dịch vụ phía sau không nhận được yêu cầu đó.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/kong-hitechcloud-vcwaf-vi.pptx), [PDF](docs/presentation/kong-hitechcloud-vcwaf-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Plugin hoạt động ra sao: Kiểm ở giai đoạn access; Trả lời chặn rõ ràng; Ba chế độ; TCP hoặc Unix socket; Thời gian chờ ngắn; Địa chỉ khách thật"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Yêu cầu → Bộ phát hiện → Quyết định → Dịch vụ phía sau"></p>
 
 ## Chuẩn bị HiTechCloud vCWAF
 
@@ -82,3 +92,11 @@ $ curl -X POST http://kong:8000?1=1%20and%202=2
 # bạn sẽ nhận được phản hồi 403 Forbidden
 {"code": 403, "success":false, "message": "blocked by HiTechCloud vCWAF Web Application Firewall", "event_id": "8b41a021ea9541c89bb88f3773b4da24"}
 ```
+
+## Giấy phép
+
+Apache License 2.0, xem [LICENSE](LICENSE).
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md)
