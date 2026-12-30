@@ -1,8 +1,18 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="vCWAF plugin for Kong Gateway: Checks requests inside Kong with the HiTechCloud vCWAF detection engine"></p>
 
-# Kong Plugin HiTechCloud vCWAF
+# vCWAF plugin for Kong Gateway
 
-Kong plugin for [HiTechCloud vCWAF](https://hitechwaf.vn/) Web Application Firewall (WAF). This plugin is used to protect your API from malicious requests. It can be used to block requests that contain malicious content in the request body, query parameters, headers, or URI.
+**English** · [Tiếng Việt](README.vi.md)
+
+A Kong plugin that sends each request to the [HiTechCloud vCWAF](https://github.com/hitechcloudvn/HiTechCloud_vCWAF) detector in the access phase. When the detector says attack, Kong answers with 403 and an event ID, and the upstream service never sees the request.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/kong-hitechcloud-vcwaf-en.pptx), [PDF](docs/presentation/kong-hitechcloud-vcwaf-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="How the plugin behaves: Access phase check; Clear block answer; Three modes; TCP or Unix socket; Short timeouts; Real client address"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Request → Detector → Decision → Upstream"></p>
 
 ## HiTechCloud vCWAF Prepare
 
@@ -82,3 +92,11 @@ $ curl -X POST http://kong:8000?1=1%20and%202=2
 # you will receive a 403 Forbidden response
 {"code": 403, "success":false, "message": "blocked by HiTechCloud vCWAF Web Application Firewall", "event_id": "8b41a021ea9541c89bb88f3773b4da24"}
 ```
+
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE).
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md)
